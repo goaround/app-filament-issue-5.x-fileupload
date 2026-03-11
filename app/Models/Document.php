@@ -49,7 +49,7 @@ class Document extends Model
             if (empty($document->file_driver)) {
                 $document->file_driver = config('filesystems.default');
             }
-            dd($document->file_driver, 'exists? ' . (false === Storage::disk($document->file_driver)->exists($document->file_location) ? 'nope' : 'YES!'));
+            dd($document->file_driver, $document->file_location,'exists? ' . (false === Storage::disk($document->file_driver)->exists($document->file_location) ? 'nope' : 'YES!'));
             if (empty($document->file_type)) {
                 $document->file_type = Storage::disk($document->file_driver)->mimeType($document->file_location);
             }
